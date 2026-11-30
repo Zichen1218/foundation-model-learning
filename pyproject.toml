@@ -1,0 +1,46 @@
+[project]
+name = "foundation-model-learning"
+version = "0.1.0"
+description = "从零实现，理解 deep learning：15 节自学 notebook"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # ── 核心：PyTorch（Windows / Linux 走 CUDA 13.2 轮子，Mac 走 PyPI 默认轮子） ──
+    "torch>=2.15",
+    "torchvision",             # 版本跟随 torch，由 uv 自动配对
+
+    # ── 数值 / 数据 / 画图（每节都用） ──
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",      # PCA、linear probe 等参照点
+    "matplotlib>=3.9",
+    "pillow>=10.4",
+    "tqdm>=4.66",
+
+    # ── notebook 环境 ──
+    "jupyterlab>=4.2",
+    "ipykernel>=6.29",
+    "ipywidgets>=8.1",        # tqdm.auto 的进度条
+
+    # ── 预训练模型 / 数据集（11 PEFT、12 对齐、15 capstone） ──
+    "transformers>=4.46",
+    "datasets>=3.0",
+    "accelerate>=1.0",
+    "safetensors>=0.4",
+    "huggingface-hub>=0.26",
+    "peft>=0.13",             # 11：手写 LoRA 之后与官方实现对照
+    "diffusers>=0.31",        # 15：预训练 VAE（AutoencoderKL）等组件
+    "bitsandbytes>=0.45; sys_platform != 'darwin'",  # 11：QLoRA 的 4-bit 底座（仅 CUDA）
+]
+
+[tool.uv]
+package = false   # 这是一组 notebook，不是要安装的包
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true   # 只有下面点名的 torch / torchvision 从这里装，其余都走 PyPI
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132", marker = "sys_platform == 'win32' or sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cu132", marker = "sys_platform == 'win32' or sys_platform == 'linux'" }]
