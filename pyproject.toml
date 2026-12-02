@@ -24,6 +24,8 @@ dependencies = [
 
     # ── 预训练模型 / 数据集（11 PEFT、12 对齐、15 capstone） ──
     "transformers>=4.46",
+     "sentencepiece>=0.2", 
+     "protobuf>=4.25",
     "datasets>=3.0",
     "accelerate>=1.0",
     "safetensors>=0.4",
